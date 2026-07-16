@@ -8,6 +8,7 @@ set -euo pipefail
 
 sudo mkdir -p $LFS
 
+# we want the target to have clean permissions
 sudo chown root:root $LFS
 
 sudo mkdir -pv $LFS/{etc,var} $LFS/usr/{bin,lib,sbin}
