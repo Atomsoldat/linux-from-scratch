@@ -23,6 +23,7 @@ cd binutils-2.46.0
 mkdir -v build
 cd build
 
+echo "INFO: Running configure script for binutils..."
 ../configure --prefix=$LFS/tools \
     --with-sysroot=$LFS \
     --target=$LFS_TGT \
@@ -32,7 +33,10 @@ cd build
     --enable-new-dtags \
     --enable-default-hash-style=gnu
 
+echo "INFO: Compiling binutils..."
 make
 
+echo "INFO: Installing binutils..."
 make install
+echo "INFO: binutils script executed SUCCESFULLY"
 
