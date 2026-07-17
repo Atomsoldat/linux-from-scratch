@@ -6,10 +6,8 @@ scripts_dir=$(dirname $(realpath $0))
 set -euo pipefail
 
 
-sudo mkdir -p $LFS
+sudo mkdir -pv $LFS
 
-# we want the target to have clean permissions
-sudo chown root:root $LFS
 
 sudo mkdir -pv $LFS/{etc,var} $LFS/usr/{bin,lib,sbin}
 
@@ -20,3 +18,6 @@ done
 case $(uname -m) in
   x86_64) sudo mkdir -pv $LFS/lib64 ;;
 esac
+
+# we want the target to have clean permissions
+sudo chown -R lfs:lfs $LFS
